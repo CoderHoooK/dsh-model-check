@@ -1,0 +1,13 @@
+# dsh-model-check bundle patch: one insert over the profile root. Later
+# layers (profile cordis.patch.yml, --patch overlays) may override this row
+# by id; the row's whole `config` is replaced, never deep-merged.
+- insert:
+    - id: model-check
+      name: dsh-model-check
+      config:
+        maxTokens: 64
+        prompt: 'Reply with exactly the single word: ok'
+        timeoutMs: 30000
+        concurrency: 3
+        providers: []
+        models: []

@@ -1,0 +1,78 @@
+{
+  "name": "dsh-model-check",
+  "version": "0.2.0",
+  "description": "Probe every model configured in DeepSeek Harness (per provider route) with a tiny completion and report which are usable — via a check_models tool and a floating browser panel.",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-client-runtime": "^0.1.0-rc.5",
+    "@deepseek-ai/dsh-client-ui-layout": "^0.1.0-rc.5",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.1.0-rc.5",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.1.0-rc.5",
+    "@deepseek-ai/dsh-host-webserver": "^0.1.0-rc.5",
+    "@deepseek-ai/dsh-llm": "^0.1.0-rc.5",
+    "@deepseek-ai/dsh-system-prompt": "^0.1.0-rc.5",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.5",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "link:../../soft/deepseek-harness-master/vendor/cordis",
+    "@deepseek-ai/dsh-app-boot": "link:../../soft/deepseek-harness-master/packages/boot/app-boot",
+    "@deepseek-ai/dsh-client-runtime": "link:../../soft/deepseek-harness-master/packages/client/runtime",
+    "@deepseek-ai/dsh-client-ui-layout": "link:../../soft/deepseek-harness-master/packages/client/ui-layout",
+    "@deepseek-ai/dsh-client-ui-primitives": "link:../../soft/deepseek-harness-master/packages/client/ui-primitives",
+    "@deepseek-ai/dsh-client-ui-slots": "link:../../soft/deepseek-harness-master/packages/client/ui-slots",
+    "@deepseek-ai/dsh-host-webserver": "link:../../soft/deepseek-harness-master/packages/host/webserver",
+    "@deepseek-ai/dsh-llm": "link:../../soft/deepseek-harness-master/packages/llm/llm",
+    "@deepseek-ai/dsh-system-prompt": "link:../../soft/deepseek-harness-master/packages/core/system-prompt",
+    "@deepseek-ai/dsh-tools": "link:../../soft/deepseek-harness-master/packages/core/tools",
+    "@deepseek-ai/schemastery": "link:../../soft/deepseek-harness-master/vendor/schemastery",
+    "@types/node": "link:../../soft/deepseek-harness-master/apps/web/node_modules/@types/node",
+    "@types/react": "link:../../soft/deepseek-harness-master/node_modules/.pnpm/@types+react@18.3.31/node_modules/@types/react",
+    "jsdom": "link:../../soft/deepseek-harness-master/node_modules/.pnpm/jsdom@29.1.1/node_modules/jsdom",
+    "react": "link:../../soft/deepseek-harness-master/apps/web/node_modules/react",
+    "react-dom": "link:../../soft/deepseek-harness-master/apps/web/node_modules/react-dom",
+    "typescript": "link:../../soft/deepseek-harness-master/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript",
+    "vitest": "link:../../soft/deepseek-harness-master/apps/web/node_modules/vitest"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.host.json && tsc -p tsconfig.client.json && tsdown",
+    "typecheck": "tsc -p tsconfig.host.json --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "test": "vitest run --config vitest.config.ts"
+  }
+}

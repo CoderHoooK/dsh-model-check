@@ -1,0 +1,6 @@
+# Dev artifacts that must NOT ship in Git: node_modules and tsc build info.
+# NOTE: lib/ is intentionally NOT ignored — this package distributes via Git
+# with the built artifacts committed (no-build install: exports point at the
+# complete, current lib/), per the DSH plugin distribution convention.
+node_modules/
+*.tsbuildinfo
